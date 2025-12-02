@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Organizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍳 Recipe Organizer</h1>
+            <p class="subtitle">Your personal recipe collection</p>
+        </header>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="addRecipeBtn">+ Add New Recipe</button>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search recipes..." class="search-input">
+                <select id="categoryFilter" class="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Dinner">Dinner</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Snack">Snack</option>
+                    <option value="Beverage">Beverage</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="recipesContainer" class="recipes-grid">
+            <!-- Recipes will be dynamically inserted here -->
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <p>No recipes yet. Add your first recipe to get started!</p>
+        </div>
+    </div>
+
+    <!-- Recipe Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Recipe</h2>
+            <form id="recipeForm">
+                <div class="form-group">
+                    <label for="recipeName">Recipe Name *</label>
+                    <input type="text" id="recipeName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeCategory">Category *</label>
+                    <select id="recipeCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Dinner">Dinner</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Snack">Snack</option>
+                        <option value="Beverage">Beverage</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipePrepTime">Prep Time (minutes)</label>
+                    <input type="number" id="recipePrepTime" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeCookTime">Cook Time (minutes)</label>
+                    <input type="number" id="recipeCookTime" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeServings">Servings</label>
+                    <input type="number" id="recipeServings" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeIngredients">Ingredients *</label>
+                    <textarea id="recipeIngredients" rows="6" placeholder="Enter ingredients, one per line or separated by commas" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeInstructions">Instructions *</label>
+                    <textarea id="recipeInstructions" rows="8" placeholder="Enter step-by-step instructions" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeNotes">Notes</label>
+                    <textarea id="recipeNotes" rows="4" placeholder="Any additional notes or tips..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Recipe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Recipe Modal -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content view-modal">
+            <span class="close">&times;</span>
+            <div id="viewRecipeContent">
+                <!-- Recipe details will be inserted here -->
+            </div>
+            <div class="view-actions">
+                <button class="btn btn-secondary" id="editRecipeBtn">Edit</button>
+                <button class="btn btn-danger" id="deleteRecipeBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
